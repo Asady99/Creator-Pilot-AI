@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {exportWorkspace,normalizeProject,upsertProject,validateWorkspace} from "../src/workspace.mjs";
+test("normalizes valid project fields and defaults",()=>{const p=normalizeProject({title:"  History film  "},"2026-12-06T00:00:00Z");assert.equal(p.title,"History film");assert.equal(p.stage,"Idea");assert.equal(p.format,"Video")});
+test("rejects empty project titles",()=>assert.throws(()=>normalizeProject({title:"  "}),/title is required/));
+test("caps project notes and title lengths",()=>{const p=normalizeProject({title:"x".repeat(120),notes:"n".repeat(25000)});assert.equal(p.title.length,100);assert.equal(p.notes.length,20000)});
+test("upserts without duplicating project IDs",()=>{const a=normalizeProject({id:"p1",title:"A"});const b=upsertProject([a],{id:"p1",title:"B"});assert.equal(b.length,1);assert.equal(b[0].title,"B")});
+test("rejects malformed or oversized backup",()=>{assert.throws(()=>validateWorkspace({schemaVersion:2,projects:[]}));assert.throws(()=>validateWorkspace({schemaVersion:1,projects:Array(201).fill({title:"x"})}))});
+test("rejects duplicate backup IDs",()=>assert.throws(()=>validateWorkspace({schemaVersion:1,projects:[{id:"same",title:"A"},{id:"same",title:"B"}]}),/Duplicate/));
+test("exports versioned portable backup",()=>{const p=normalizeProject({title:"Film"});const b=exportWorkspace([p],"2026-12-06T00:00:00Z");assert.equal(b.schemaVersion,1);assert.equal(b.projects[0].id,p.id)});
