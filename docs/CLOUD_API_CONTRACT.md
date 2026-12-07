@@ -68,6 +68,15 @@ No AI generation request was sent during this audit, so no inference quota was c
 
 The local Creator Palette is not yet connected to the deployed CreatorPilot API. Do not confuse the existing deployed API with a working integration from the local GitHub application.
 
+### Same-origin authentication constraint
+
+The deployed Worker serves its own UI and uses relative same-origin API calls. Its session cookie is `cp_session` with `HttpOnly; Secure; SameSite=Lax`. The current Worker source does not emit an `Access-Control-Allow-Origin` header or define a CORS origin allowlist. Therefore, the local Creator Palette must not call the Worker from another origin as though cross-origin browser access were already enabled. Do not add wildcard CORS. Choose one of these reviewed designs before integration:
+
+1. Serve the Creator Palette UI from the same Worker origin and use same-origin session calls; or
+2. Add a strict, explicit origin allowlist, credentialed CORS, CSRF protection, and tests for each approved app origin.
+
+Until one is implemented and tested, the existing Worker UI at `https://creatorpilot-api.bakhatfraz.workers.dev/` is the separate same-origin Script Writer surface; the GitHub local workspace remains local-only.
+
 - Browser project `id/title/format/stage/notes/createdAt/updatedAt` does not map losslessly to the current D1 `projects` table. The table has `title`, `description` and `status`, but no `format` or `notes` columns. A migration or versioned metadata field is required before full-fidelity sync.
 - The deployed API currently uses unversioned `/api/*` paths. The `/api/v1` paths below are a future contract proposal only.
 - Script rows map to `scripts`; content updates should append immutable `script_versions` records.
