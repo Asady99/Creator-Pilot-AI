@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Forgotten master emblem"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b4"/><stop offset=".38" stop-color="#e9b95e"/><stop offset="1" stop-color="#9b5b19"/></linearGradient><radialGradient id="space"><stop stop-color="#234c83"/><stop offset="1" stop-color="#08172f"/></radialGradient></defs><circle cx="64" cy="64" r="59" fill="#07152b" stroke="url(#gold)" stroke-width="4"/><circle cx="64" cy="64" r="45" fill="url(#space)" stroke="url(#gold)" stroke-width="3"/><path d="M64 21 69 55 103 64 69 69 64 107 59 69 25 64 59 55Z" fill="url(#gold)"/><path d="M64 44 68 60 84 64 68 68 64 84 60 68 44 64 60 60Z" fill="#fff5cf"/><ellipse cx="64" cy="64" rx="58" ry="19" fill="none" stroke="url(#gold)" stroke-width="3" transform="rotate(-28 64 64)"/><circle cx="109" cy="39" r="5" fill="#fff0b4" stroke="#dca64f" stroke-width="2"/><path d="M43 96h42M48 103h32" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Forgotten master emblem">
+  <title>Forgotten master emblem</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F6E5B2"/>
+      <stop offset=".48" stop-color="#D7AD61"/>
+      <stop offset="1" stop-color="#9A6A2E"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFF8E8"/>
+      <stop offset="1" stop-color="#D9C49A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="59" fill="#07152B" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#45607A" stroke-width="1" opacity=".75"/>
+  <path d="M30 103V56C30 37.2 45.2 22 64 22s34 15.2 34 34v47" fill="none" stroke="url(#gold)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M39 103V57c0-13.8 11.2-25 25-25s25 11.2 25 25v46" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity=".72"/>
+  <path d="M34 51h10M34 57h10M34 84h10M44 51v33" fill="none" stroke="url(#ivory)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M68 43h12v-9h8M69 57h22M68 72h17" fill="none" stroke="url(#gold)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="34" r="3.2" fill="#07152B" stroke="url(#ivory)" stroke-width="1.8"/>
+  <circle cx="94" cy="57" r="3.2" fill="#07152B" stroke="url(#ivory)" stroke-width="1.8"/>
+  <circle cx="88" cy="72" r="3.2" fill="#07152B" stroke="url(#ivory)" stroke-width="1.8"/>
+  <path d="M39 80c9-3 17-1 25 5 8-6 16-8 25-5v12c-9-3-17-1-25 5-8-6-16-8-25-5z" fill="#0B2038" stroke="url(#gold)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M64 85v13M45 86c5-1 10 0 14 3M83 86c-5-1-10 0-14 3" fill="none" stroke="url(#ivory)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M27 103h74M34 109h60" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="30" r="2.4" fill="#FFF3D4"/>
+</svg>
