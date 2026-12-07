@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Creator Palette",
+  "short_name": "Creator",
+  "description": "Creator Palette mobile workspace",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/brand-emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
