@@ -60,7 +60,7 @@ The form calls `POST /api/ai/youtube-script`. The Worker checks the authenticate
 
 ### $0 model and quota boundary
 
-Cloudflare's current Workers AI pricing documentation states a free allocation of 10,000 Neurons per day. Cloudflare's July 2026 model availability notice lists `@cf/zai-org/glm-4.7-flash` among models available on Workers Free. If the free allocation is exhausted, requests fail; this contract does not enable a paid plan, billing method, paid fallback or prepaid credits. The application's three-draft limit is an additional per-user guard, not a guarantee that every three requests fit within the account-wide neuron allowance.
+[Cloudflare's current Workers AI pricing documentation](https://developers.cloudflare.com/workers-ai/platform/pricing/) states a free allocation of 10,000 Neurons per day. Cloudflare's [July 2026 model availability notice](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/) lists `@cf/zai-org/glm-4.7-flash` among models available on Workers Free. If the free allocation is exhausted, requests fail; this contract does not enable a paid plan, billing method, paid fallback or prepaid credits. The application's three-draft limit is an additional per-user guard, not a guarantee that every three requests fit within the account-wide neuron allowance.
 
 No AI generation request was sent during this audit, so no inference quota was consumed.
 
