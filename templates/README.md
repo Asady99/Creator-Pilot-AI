@@ -15,3 +15,6 @@ The initial cadence and duration are editable planning defaults, not a promise t
 5. Published URL added only after a real publication.
 
 The templates do not connect to social accounts, schedule posts, generate media or publish automatically. They contain no personal data or secrets.
+
+## Spreadsheet safety
+Treat imported topics, notes, URLs and other user-entered text as untrusted. Spreadsheet software may interpret text beginning with `=`, `+`, `-` or `@` as a formula. Review imported cells before sharing a calendar, and keep actual dates and URLs in their intended columns.
