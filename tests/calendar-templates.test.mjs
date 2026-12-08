@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const root = new URL("../templates/", import.meta.url);
+const parse = async file => (await readFile(new URL(file, root), "utf8")).trimEnd().split(/\r?\n/);
+
+test("weekly calendar has three video and seven short-form planning slots", async () => {
+  const lines = await parse("weekly-content-calendar.csv");
+  assert.equal(lines.length, 11);
+  assert.equal(lines.slice(1).filter(line => line.includes(",Video,3 per week,")).length, 3);
+  assert.equal(lines.slice(1).filter(line => line.includes(",Short,1 per day,")).length, 7);
+});
+
+test("monthly documentary calendar has two 45-minute planning slots", async () => {
+  const lines = await parse("monthly-documentary-calendar.csv");
+  assert.equal(lines.length, 3);
+  assert.equal(lines.slice(1).filter(line => line.includes(",Hybrid documentary,2 per month,45 minutes,")).length, 2);
+});
+
+test("templates retain research, fact-check, rights and human approval columns", async () => {
+  for (const file of ["weekly-content-calendar.csv", "monthly-documentary-calendar.csv"]) {
+    const [header, ...rows] = await parse(file);
+    for (const column of ["Research Status","Fact Check Status","Rights Check Status","Human Approval"]) {
+      assert.ok(header.includes(column), `${file} missing ${column}`);
+    }
+    assert.ok(rows.every(row => row.includes(",Required,")), "every publishing row must require human approval");
+  }
+});
