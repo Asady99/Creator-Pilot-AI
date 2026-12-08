@@ -27,3 +27,11 @@ test("templates retain research, fact-check, rights and human approval columns",
     assert.ok(rows.every(row => row.includes(",Required,")), "every publishing row must require human approval");
   }
 });
+
+test("workspace dashboard links directly to both planning templates and their instructions", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /templates\/weekly-content-calendar\.csv/);
+  assert.match(html, /templates\/monthly-documentary-calendar\.csv/);
+  assert.match(html, /templates\/README\.md/);
+  assert.match(html, /approval remain required/);
+});
