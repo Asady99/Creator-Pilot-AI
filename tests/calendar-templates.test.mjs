@@ -35,3 +35,10 @@ test("workspace dashboard links directly to both planning templates and their in
   assert.match(html, /templates\/README\.md/);
   assert.match(html, /approval remain required/);
 });
+
+test("template guidance warns about spreadsheet formula injection in user-entered content", async () => {
+  const readme = await readFile(new URL("../templates/README.md", import.meta.url), "utf8");
+  assert.match(readme, /user-entered text as untrusted/i);
+  assert.match(readme, /beginning with `=`, `+`, `-` or `@`/);
+  assert.match(readme, /Review imported cells before sharing/i);
+});
