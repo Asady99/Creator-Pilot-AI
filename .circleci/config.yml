@@ -1,0 +1,20 @@
+version: 2.1
+
+jobs:
+  verify:
+    docker:
+      - image: cimg/node:22.14
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Check Creator Palette application scripts
+          command: npm run check
+      - run:
+          name: Run Creator Palette tests
+          command: npm test
+
+workflows:
+  creator-palette-ci:
+    jobs:
+      - verify
