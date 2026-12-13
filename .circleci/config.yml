@@ -1,5 +1,10 @@
 version: 2.1
 
+parameters:
+  deploy_preview:
+    type: boolean
+    default: false
+
 jobs:
   verify:
     docker:
@@ -14,7 +19,32 @@ jobs:
           name: Run Creator Palette tests
           command: npm test
 
+  deploy-pages-preview:
+    docker:
+      - image: cimg/node:22.14
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Verify Creator Palette before preview deployment
+          command: |
+            npm run check
+            npm test
+      - run:
+          name: Confirm preview deployment credentials
+          command: |
+            test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "Missing CircleCI project environment variable: CLOUDFLARE_API_TOKEN"; exit 1; }
+            test -n "${CLOUDFLARE_ACCOUNT_ID:-}" || { echo "Missing CircleCI project environment variable: CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+      - run:
+          name: Deploy non-production Pages preview
+          command: npx --yes wrangler@4 pages deploy . --project-name creator-palette --branch "${CIRCLE_BRANCH}"
+
 workflows:
   creator-palette-ci:
     jobs:
       - verify
+
+  opt-in-pages-preview:
+    when: << pipeline.parameters.deploy_preview >>
+    jobs:
+      - deploy-pages-preview
