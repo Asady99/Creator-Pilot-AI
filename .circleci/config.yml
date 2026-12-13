@@ -37,7 +37,7 @@ jobs:
             test -n "${CLOUDFLARE_ACCOUNT_ID:-}" || { echo "Missing CircleCI project environment variable: CLOUDFLARE_ACCOUNT_ID"; exit 1; }
       - run:
           name: Deploy non-production Pages preview
-          command: npx --yes wrangler@4 pages deploy . --project-name creator-palette --branch "${CIRCLE_BRANCH}"
+          command: node scripts/prepare-pages-preview.mjs && npx --yes wrangler@4 pages deploy dist --project-name creator-palette --branch "${CIRCLE_BRANCH}"
 
 workflows:
   creator-palette-ci:
