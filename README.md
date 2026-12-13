@@ -27,3 +27,11 @@ Serve this directory with any static HTTP server (ES modules require HTTP rather
 ## Safety
 
 No secrets, paid model, GPU rental, billing, deployment or external publishing are enabled by this foundation.
+
+## CircleCI Pages preview (opt-in)
+
+The CircleCI configuration includes a separate preview-only workflow. It does not run on ordinary pushes and does not update the production deployment.
+
+To run it, trigger a CircleCI pipeline for the desired branch with the boolean pipeline parameter `deploy_preview=true`. The CircleCI project must have the project-scoped environment variables `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID`. The job validates the application and tests before deploying the repository root as a Pages preview using the branch name. If either variable is missing, the job stops before calling Wrangler.
+
+Do not set `deploy_preview=true` for the production branch as a substitute for a release. Production releases remain a separate, explicitly approved operation. Cloud sync, AI generation, billing and publishing remain outside this preview deployment.
