@@ -33,7 +33,8 @@ jobs:
       - run:
           name: Confirm preview deployment credentials
           command: |
-            test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "Missing CircleCI project environment variable: CLOUDFLARE_API_TOKEN"; exit 1; }
+            export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-${CENTRAL_CLOUDFLARE_API_TOKEN:-${Central_Cloudflare_API_Token:-}}}"
+            test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "Missing CircleCI project environment variable: Central_Cloudflare_API_Token (or supported legacy name)"; exit 1; }
             test -n "${CLOUDFLARE_ACCOUNT_ID:-}" || { echo "Missing CircleCI project environment variable: CLOUDFLARE_ACCOUNT_ID"; exit 1; }
       - run:
           name: Deploy non-production Pages preview
