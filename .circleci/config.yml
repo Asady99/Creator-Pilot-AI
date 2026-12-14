@@ -40,10 +40,38 @@ jobs:
           name: Deploy non-production Pages preview
           command: node scripts/prepare-pages-preview.mjs && npx --yes wrangler@4 pages deploy dist --project-name creator-palette --branch "${CIRCLE_BRANCH}"
 
+  cloudflare-token-presence:
+    docker:
+      - image: cimg/node:22.14
+    resource_class: small
+    steps:
+      - run:
+          name: Check exact Central Cloudflare token variable without revealing it
+          command: |
+            export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-${CENTRAL_CLOUDFLARE_API_TOKEN:-${Central_Cloudflare_API_Token:-}}}"
+            test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "Central_Cloudflare_API_Token (or supported legacy alias) is missing."; exit 1; }
+            echo "Cloudflare token is present; value not displayed."
+
+  cloudflare-whoami:
+    docker:
+      - image: cimg/node:22.14
+    resource_class: small
+    steps:
+      - run:
+          name: Validate Cloudflare authentication without exposing token or account details
+          command: |
+            export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-${CENTRAL_CLOUDFLARE_API_TOKEN:-${Central_Cloudflare_API_Token:-}}}"
+            npx --yes wrangler@4 whoami >/tmp/cloudflare-whoami.log 2>&1 || { echo "Cloudflare token authentication failed."; exit 1; }
+            echo "Cloudflare token authenticated successfully."
+
 workflows:
   creator-palette-ci:
     jobs:
       - verify
+      - cloudflare-token-presence
+      - cloudflare-whoami:
+          requires:
+            - cloudflare-token-presence
 
   opt-in-pages-preview:
     when: << pipeline.parameters.deploy_preview >>
