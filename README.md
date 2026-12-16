@@ -10,7 +10,7 @@ A free-first creator workspace for planning and organising video, short-form, po
 - Versioned JSON workspace export and validated import.
 - Bounded project count, title/notes lengths and duplicate-ID checks.
 - Keyboard-operable project cards.
-- Node syntax checks, regression tests and GitHub Actions CI.
+- Node syntax checks, regression tests and CircleCI CI.
 
 ## Important current limits
 
